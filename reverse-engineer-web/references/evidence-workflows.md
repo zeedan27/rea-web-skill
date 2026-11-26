@@ -46,7 +46,17 @@ projection, WASM interface comparison and retained analysis views. The managed
 member comparison CLI still takes two assembly paths; process comparison takes
 two capture Evidence JSON paths. Check command help for the installed version.
 An input bundle grants no implicit file lookup: `evidence-file` and historical
-graph file selectors are accepted only by contracts advertising them. An input bundle grants no implicit file lookup: `evidence-file` and historical graph file selectors are accepted only by contracts advertising them.
+graph file selectors are accepted only by contracts advertising them.
+
+### 4-Tier Epistemics & `HANDOFF.md` Checkpoints
+
+Align every investigation artifact with the four epistemic tiers before authoring `CLONE_SPEC.md` or closing a turn:
+- `observed`: Direct REA tool output backed by a retained `evidence_id` (`ev_<64hex>`).
+- `observed (browser-script)`: Direct in-browser measurement from user-approved `../scripts/extract-web-blueprint.js` or DevTools (log URL, viewport, timestamp, and mode; never cite as REA `ev_...` Evidence).
+- `derived`: Deterministic projections (`inspect_analysis_view`, AST/CFG graphs, source-map lookups, LCS layout diffs) linked to their source `evidence_id` or script output.
+- `inferred` / `unknown`: Analyst hypotheses with explicit caveats vs. unverified boundaries logged via `record_unknown` and `update_unknown`.
+
+For multi-turn or subagent-split investigations, maintain a `HANDOFF.md` memory file tracking settled findings (`ev_...` / `observed (browser-script)`), active Predict-Then-Verify hypotheses (`claim`, `prediction`, `status`: `testing | supported | refuted | abandoned`, `evidence`), open `unknown` records, and dead-end traps so later turns do not repeat failed probes.
 
 Completed `inspect_artifact` inventory also supports a summary and
 `view: {kind: "inventory", collection: "occurrences", logical_paths: ["package.json", "main.js"]}`.

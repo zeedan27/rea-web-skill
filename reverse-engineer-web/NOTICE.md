@@ -4,6 +4,12 @@ This derivative work (`reverse-engineer-web`) is derived from the REA ("Reverse 
 
 ---
 
+## Upstream Attribution: `storytold/craft-anything@v0.6.1`
+
+Version 2 of `reverse-engineer-web` adapts web reverse-engineering, clean-room gating, design-token extraction, static GraphQL/tRPC discovery, and multi-signal verification patterns from [`storytold/craft-anything`](https://github.com/storytold/craft-anything) (`v0.6.1`, dual-licensed under `MIT OR Apache-2.0`). Brand assets and trademarks under `craft-anything`'s `docs/brand/` directory are explicitly excluded, and zero GPL/LGPL/AGPL code is included.
+
+---
+
 ## Version Gap (npm rea-agents@6.8.0 vs. Source Commit dbfab4a)
 
 | Dimension / Feature | Published npm `rea-agents@6.8.0` (2026-10-25) | Repo Source Commit `dbfab4a` (Head) | Skill Impact & Fallback |

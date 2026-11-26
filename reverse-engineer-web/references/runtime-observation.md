@@ -115,6 +115,14 @@ report path/digest disagreement as a mismatch and preserve ambiguity. Explicit
 path mappings are inference inputs and never broaden filesystem or CDP authority.
 A bundle observed at runtime does not prove every contained module executed.
 
+### Read-Only Blueprint Script, Theme Pinning & Multi-Viewport Capture
+
+When design tokens, layout geometry, or accessibility floor counts are needed alongside passive REA CDP inspection, evaluate the user-approved helper [../scripts/extract-web-blueprint.js](../scripts/extract-web-blueprint.js) (`__reaExtractWebBlueprint`) via DevTools Console, Playwright `page.evaluate()`, or CDP `Runtime.evaluate`:
+- **Clean-Room & Isolation Defaults**: Keep `visitorOnly: true` for third-party reference targets (strips IDs, classes, CSS vars, font faces, breakpoints, and asset URLs; never reads `.value`, `document.cookie`, or Web Storage). Run all browser tools in an isolated profile (`--user-data-dir="%TEMP%\rea-chrome-profile"`), never a personal logged-in profile.
+- **Theme Pinning**: Emulate `prefers-color-scheme` (`light` or `dark`) explicitly before capturing tokens and screenshots so OS dark-mode defaults do not skew palette extraction.
+- **3-Viewport Matrix & Noise Masking**: Capture at `1440px` (desktop), `768px` (tablet), and `390px` (mobile), asserting `overflowsHorizontally === false` when the original has none. For screenshot parity (`compare_web_screenshots`), take 3 frames (`0ms`, `+900ms`, `+2200ms`) to mask animated carousels/counters and sweep non-form UI toggles (`[aria-expanded="false"]`, `[aria-haspopup]`, unselected `[role="tab"]`, `details:not([open]) > summary`) at `1440px` and `390px`, resetting via `Escape` or tab re-selection.
+- **Provenance**: Record blueprint captures as `observed (browser-script)` (never as REA `ev_<64hex>` Evidence).
+
 ## Fiddler Everywhere traffic debugging
 
 For large saved captures, request `detail: "summary"`, then page retained Evidence
@@ -133,5 +141,4 @@ Inspect native `.saz` snapshots with `inspect_web_network_capture` (`capture_pat
 traffic analysis, connect Everywhere's separate MCP server and use its
 advertised session tools with an explicit `sessionsSource` (`LiveTraffic` or
 `AgentCalls`). Preserve existing sessions and filters when inspecting a
-recorded run. For offline captures, use `inspect_web_network_capture` with `capture_path`, `format`, and `detail: "summary"`, then `inspect_analysis_view` (passing `source: { kind: "retained-evidence", evidence_id: "<parent_evidence_id>" }` and `view`) to page preview or complete records.
-for the workflow and Telerik's public setup and traffic-debugging skills.
+recorded run. For offline captures, use `inspect_web_network_capture` with `capture_path`, `format`, and `detail: "summary"`, then `inspect_analysis_view` (passing `source: { kind: "retained-evidence", evidence_id: "<parent_evidence_id>" }` and `view`) to page preview or complete records. Consult Telerik's public setup and traffic-debugging documentation for Fiddler Everywhere live-session workflows.

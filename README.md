@@ -1,12 +1,12 @@
 # rea-web-skill: Web-First Reverse Engineering for Antigravity
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](reverse-engineer-web/LICENSE)
 [![Platform: Windows / Linux / macOS](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-brightgreen.svg)](#windows-host-compatibility)
 [![REA Engine: 6.8.0](https://img.shields.io/badge/REA%20Engine-6.8.0-blueviolet.svg)](https://github.com/morluto/rea)
 
-A specialized, web-first reverse engineering skill for [Google Antigravity](https://deepmind.google/technologies/antigravity/) and AI coding agents. Derived from [morluto/rea](https://github.com/morluto/rea) at commit `dbfab4a` (v6.8.0, MIT License).
+A specialized, web-first reverse engineering skill (v2) for [Google Antigravity](https://deepmind.google/technologies/antigravity/) and AI coding agents. Derived from [morluto/rea](https://github.com/morluto/rea) at commit `dbfab4a` (v6.8.0, MIT License), with web reverse-engineering, clean-room, and multi-signal verification patterns adapted from [storytold/craft-anything](https://github.com/storytold/craft-anything) (`v0.6.1`, MIT OR Apache-2.0).
 
-`rea-web-skill` streamlines the analysis of frontend JavaScript bundles, minified scripts, web APIs, network captures (HAR/SAZ), and Electron desktop applications into clean-room architectural specifications and verified code reconstructions.
+`rea-web-skill` streamlines the analysis of frontend JavaScript bundles, minified scripts, web APIs (REST, GraphQL, tRPC), network captures (HAR/SAZ), live pages, and Electron desktop applications into clean-room architectural specifications and verified code reconstructions.
 
 ---
 
@@ -14,37 +14,59 @@ A specialized, web-first reverse engineering skill for [Google Antigravity](http
 
 ```text
 rea-web-skill/
-├── reverse-engineer-web/                  # The Antigravity skill package
-│   ├── SKILL.md                          # Skill entry point and 6-phase routing workflow
-│   ├── LICENSE                           # MIT license
-│   ├── NOTICE.md                         # Upstream copyright and attribution notice
-│   └── references/                       # 11 focused reference guides
-│       ├── web-reverse-engineering.md    # Primary web & bundle reverse engineering guide
-│       ├── reconstruction-and-verification.md # Clean-room clone specs & verification ledgers
-│       ├── authorization-and-clean-room.md   # Ethical boundaries and clean-room provenance
-│       ├── connection-and-recovery.md    # MCP server recovery, diagnostics, and repairs
-│       ├── javascript-applications.md    # AST analysis and framework-specific patterns
-│       ├── runtime-observation.md        # CDP browser attachment & scenario capture
-│       ├── evidence-workflows.md         # Evidence lifecycle, exports, and hashing
-│       ├── environments.md               # AgentEnv browser automation and bundles
-│       ├── routing-native-and-artifacts.md # Hand-off routing for binary/firmware targets
-│       ├── native-and-artifacts.md       # Native boundaries and Electron core analysis
-│       └── android-applications.md       # Android/JADX hand-off reference
-├── RUN_FROM_SOURCE.md                    # Windows source build guide & Node 26 compatibility
-├── CHANGES.md                            # Comprehensive derivation log, audit tables, and token budgets
-├── NOTICE.md                             # Repository attribution notice
-└── README.md                             # This file
+├── reverse-engineer-web/                     # The Antigravity skill package (v2)
+│   ├── SKILL.md                              # Skill entry point (<= 3,000 est. tokens)
+│   ├── LICENSE                               # MIT license
+│   ├── NOTICE.md                             # Upstream copyright, attribution & version gap notice
+│   ├── scripts/
+│   │   └── extract-web-blueprint.js          # Read-only browser ES2022 design-token & layout extractor
+│   └── references/                           # 11 focused reference guides
+│       ├── web-reverse-engineering.md        # Bundles, source maps, tokens, GraphQL/tRPC, Electron, Windows
+│       ├── reconstruction-and-verification.md # 4-tier epistemics, CLONE_SPEC v2, PARITY_CHECKLIST v2, HANDOFF.md
+│       ├── authorization-and-clean-room.md   # Two-tier clean-room gate (Visitor vs. Deep), role separation, sanitization
+│       ├── connection-and-recovery.md        # MCP server recovery, diagnostics, and repairs
+│       ├── javascript-applications.md        # AST analysis and framework-specific patterns
+│       ├── runtime-observation.md            # CDP browser attachment, blueprint capture, noise masking & scenario capture
+│       ├── evidence-workflows.md             # Evidence lifecycle, epistemics, exports, and HANDOFF checkpoints
+│       ├── environments.md                   # AgentEnv browser automation and bundles
+│       ├── routing-native-and-artifacts.md     # Hand-off routing for binary/firmware targets
+│       ├── native-and-artifacts.md           # Native boundaries and Electron core analysis
+│       └── android-applications.md           # Android/JADX hand-off reference
+├── architecture/                             # S.C.O.P.E. schemas, ADRs, and maintenance runbooks
+├── tools/
+│   └── validate_skill.py                     # Deterministic validator (budgets, links, citations, schema truth, hygiene)
+├── tests/
+│   ├── test_validate_skill.py                # Unit & CLI tests for validate_skill.py
+│   └── test_blueprint_script.py              # Node VM DOM harness tests for extract-web-blueprint.js
+├── RUN_FROM_SOURCE.md                        # Windows source build guide & Node 26 compatibility
+├── CHANGES.md                                # Derivation log, v2 upgrade summary, audit tables, and token budgets
+├── NOTICE.md                                 # Repository attribution notice
+└── README.md                                 # This file
 ```
 
 ---
 
 ## Key Features
 
-1. **Strict Evidence Provenance**: Distinguishes observations, derivations, and inferences. Never substitutes guesses for unobserved facts.
-2. **Deterministic Token Budgets**: `SKILL.md` is strictly capped at `≤ 3,000` estimated tokens (`2,987.75` tokens) for fast agent loading; references are capped at `≤ 6,000` tokens.
-3. **Clean-Room Reconstruction**: Outlines 3-layer clone specifications (Design Tokens, Component Hierarchy, Behavioral Contracts) and reconstruction obligation ledgers.
-4. **Verified Windows Native Support**: Documents exact workarounds for Node.js 26 LTS (`v26.13.0`), restoring prebuilt Windows native addons (`rea-windows-x64.node`), and running under Windows NTFS.
-5. **Fail-Closed Authorization**: Strictly gates active network observation and browser interactions behind explicit user permission.
+1. **Two-Tier Clean-Room & Role Separation**: Defaults to `Visitor Clean-Room` on third-party sites (`visitorOnly: true`, no reading original markup/CSS/JS, observer vs. isolated builder separation), reserving `Deep Mode` for owned, open-source, or written-consent targets.
+2. **4-Tier Epistemics & `HANDOFF.md`**: Distinguishes `observed` (REA `ev_<64hex>`), `observed (browser-script)`, `derived`, `inferred`, and `unknown`, with Predict-Then-Verify `HANDOFF.md` checkpoints.
+3. **Read-Only Browser Blueprint Helper**: Bundles `reverse-engineer-web/scripts/extract-web-blueprint.js` (`__reaExtractWebBlueprint`) for frequency-ranked design tokens (`rgb`/`rgba` + `oklch` hex normalization, `9999px` pill clamp), block geometry, `signInPage`, and `a11y` counts with zero `.value`/cookie/storage reads.
+4. **5-Signal, 3-Viewport Verification**: Evaluates `1440px`, `768px`, and `390px` viewports with 3-frame dynamic noise masking (`0ms`, `+900ms`, `+2200ms`), interactive UI state sweeps, and a `Refinable: false` stop rule.
+5. **Deterministic Validation Suite**: `tools/validate_skill.py` enforces `SKILL.md <= 3,000` and primary reference `<= 6,000` estimated token ceilings, valid relative links, verified `rea-readonly` citations, schema truth, and secret hygiene.
+6. **Verified Windows Native Support**: Documents Node.js 26 LTS (`v26.13.0`), prebuilt Windows native addon (`rea-windows-x64.node`) restoration, and NTFS case-collision deduplication (`<stem>.<sha8>.<ext>`).
+
+---
+
+## Validation
+
+Run locally from `rea-web-skill` (with `../rea-readonly` present for citation & schema verification):
+
+```powershell
+python -m py_compile tools/validate_skill.py
+node --check reverse-engineer-web/scripts/extract-web-blueprint.js
+python tools/validate_skill.py
+python -m unittest discover -s tests -p "test_*.py" -v
+```
 
 ---
 
@@ -104,32 +126,27 @@ For complete instructions on building REA from source on Windows with Node.js 26
 
 ## Analysis Workflow
 
-The skill executes through 6 structured phases:
+The skill executes through 8 structured phases (`SKILL.md` Section 6):
 
 ```text
-Phase 1: Intake & Scope Check
-  └── Determine target type (Bundle, HAR, Live App, Electron) & confirm user authorization.
-Phase 2: Static Reconnaissance
-  └── Analyze bundles (analyze_web_bundle) & parse network captures (inspect_web_network_capture).
-Phase 3: Runtime Observation (Opt-in)
-  └── Attach via CDP (list_browser_targets, inspect_web_page) to extract live APIs and DOM.
-Phase 4: Semantic Analysis & Feature Tracing
-  └── Map modules (trace_web_module_imports), decode semantics (trace_javascript_semantics), and extract source locations.
-Phase 5: Version & Endpoint Comparison
-  └── Diff application bundles (compare_application_versions) and reconcile static vs live endpoints.
-Phase 6: Specification & Verification
-  └── Generate CLONE_SPEC.md, build reconstruction obligation ledgers, and run verify_reconstruction.
+Phase 0: Scope & Clean-Room Gate (Visitor Clean-Room vs. Deep Mode)
+Phase 1: Triage (Hashes, .map discovery, case-collision deduplication)
+Phase 2: Inventory (Summary-first AST & HAR/SAZ inspection)
+Phase 3: Feature Tracing (trace_application_feature & trace_javascript_semantics)
+Phase 4: Runtime & Blueprint (CDP observation + extract-web-blueprint.js)
+Phase 5: Specification (CLONE_SPEC.md v2, PARITY_CHECKLIST.md v2, HANDOFF.md)
+Phase 6: Isolated Rebuild (3-layer clean-room implementation)
+Phase 7: 5-Signal Verification (1440/768/390px sweeps, diffs, verify_reconstruction)
+Phase 8: Reset (Scrub credentials, export bundles, reset_investigation)
 ```
 
 ---
 
 ## Attribution & Provenance
 
-This project is derived from the open-source [REA (Reverse Engineer Anything)](https://github.com/morluto/rea) framework:
-- **Upstream Repository**: `https://github.com/morluto/rea`
-- **Upstream Commit**: `dbfab4a` (October 25, 2026)
-- **Upstream Author**: `morluto`
-- **Original License**: MIT License (Copyright © 2026 morluto)
+This project is derived from the open-source [REA (Reverse Engineer Anything)](https://github.com/morluto/rea) framework and adapts web methodology patterns from [storytold/craft-anything](https://github.com/storytold/craft-anything):
+- **REA Upstream**: `https://github.com/morluto/rea` at commit `dbfab4a` (v6.8.0, MIT License, Copyright © 2026 morluto)
+- **Craft Anything Upstream**: `https://github.com/storytold/craft-anything` at `v0.6.1` (`MIT OR Apache-2.0`; brand assets excluded)
 
 Full details of changes, rule verifications, and parameter schemas are documented in [CHANGES.md](CHANGES.md) and [NOTICE.md](NOTICE.md).
 

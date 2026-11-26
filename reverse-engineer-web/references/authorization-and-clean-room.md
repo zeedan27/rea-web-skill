@@ -1,6 +1,6 @@
 # Authorization and Clean-Room Engineering
 
-This guide defines authorization boundaries, clean-room development hygiene, and sensitive data handling for reverse engineering web targets.
+This guide defines authorization boundaries, clean-room operating modes, two-agent separation, and sensitive data handling for reverse engineering web targets.
 
 > Technical guidance only; not legal advice. Reverse engineering, copyright, and trade secret laws differ across jurisdictions.
 
@@ -23,14 +23,20 @@ Never participate in or facilitate:
 
 ---
 
-## 2. Ideas vs. Expression and Legal Boundaries
+## 2. Two-Tier Clean-Room Gate (`Visitor Clean-Room` vs. `Deep Mode`)
 
-Reverse engineering analyzes functional behavior, interface contracts, data formats, state transitions, and algorithms. In many legal frameworks, functional behavior and methods of operation are distinguished from protected creative expression (source code, binary layouts, UI graphics, and proprietary copy).
+Select the operating mode before running tools and record it in `CLONE_SPEC.md` and `HANDOFF.md`:
 
-### Critical Legal Distinctions
-- **Risk Reduction vs. Legal Guarantee**: Following clean-room procedures reduces copyright infringement and trade secret risks; it does not eliminate legal risk and is not a formal legal defense or legal advice.
-- **Jurisdiction-Specific Standards**: The boundary between unprotectable functional behavior and protected expression depends on jurisdiction; this skill and toolchain do not make legal determinations or decide legality.
-- **LLMs and Public Training Data**: When an AI agent re-implements an interface from a specification, the model may reproduce code patterns from its public training data. Enforce directory isolation, require human code review of all generated code, and never ingest target code into the clean room.
+| Dimension | `Visitor Clean-Room` (Default for Third-Party Reference Sites) | `Deep Mode` (Owned, Open-Source, or Written-Consent Targets) |
+| :--- | :--- | :--- |
+| **Permitted Inputs** | Rendered UI, screenshots, public text/structure, user-approved `extract-web-blueprint.js` (`visitorOnly: true`) | Bundles, source maps, HAR/SAZ captures, CDP/V8 snapshots, `extract-web-blueprint.js` (`visitorOnly: false`) |
+| **HTML / CSS / JS Inspection** | **Prohibited** — do not download, deobfuscate, or read target markup, stylesheets, or client JS | **Permitted** — static AST, source maps, and HAR analysis via REA |
+| **Design Tokens & Selectors** | Computed palette/type/spacing only; IDs, class names, CSS vars, font faces, and asset URLs stripped | Full `:root` CSS variables, `@media` breakpoints, `@font-face` metadata, and asset inventory |
+| **Brand & Media Assets** | Replaced with neutral SVG/CSS placeholders logged in `Placeholder Asset Ledger` | Reusable only when license/ownership permits; otherwise replaced with placeholders |
+
+### Ideas vs. Expression and Legal Boundaries
+- **Risk Reduction vs. Legal Guarantee**: Clean-room procedures reduce copyright and trade secret risk; they are not a formal legal defense or legal advice.
+- **LLMs and Public Training Data**: Enforce directory isolation, require human review of generated code, and never paste target code into the clean room.
 
 | Phase | Analyzed (Ideas & Behavior) | Never Copied (Protected Expression) |
 | :--- | :--- | :--- |
@@ -40,22 +46,26 @@ Reverse engineering analyzes functional behavior, interface contracts, data form
 
 ---
 
-## 3. Clean-Room Hygiene Rules
+## 3. Clean-Room Hygiene & Two-Agent Separation
 
-When reconstructing features from reverse engineering findings, enforce rigorous separation:
-1. **Directory Isolation**: Keep the **analysis sandbox** (captures, HARs, dumps) in a dedicated directory. Build the **reconstruction** in an entirely separate directory containing no analysis files.
-2. **Specification-Only Handoff**: Only `CLONE_SPEC.md`, `PARITY_CHECKLIST.md`, and anonymized test fixtures cross from analysis to rebuild. Never copy, paste, decompile, or transliterate proprietary source code.
-3. **Human Review Required**: A human engineer must inspect generated code for copyright compliance, originality, and absence of target code artifacts.
-4. **Black-Box Test Oracle**: Treat the target strictly as a black-box oracle. Send test inputs to observe return values, then execute identical inputs against the rebuild.
-5. **Provenance Logging**: Cite exact Evidence IDs (`ev_<64hex>`) or verified offsets in the specification for every documented behavior.
-6. **Original Brand and Media Assets**: Do not copy logos, trademarks, color palettes, or illustrations. Author original design tokens, placeholder assets, and UI styling.
+Enforce strict structural and role isolation between observation and implementation:
+1. **Two-Agent Role Separation**:
+   - **Observer / Spec-Writer (`research` subagent or analysis phase)**: Inspects the target within the active clean-room tier and writes only `CLONE_SPEC.md`, `PARITY_CHECKLIST.md`, `HANDOFF.md`, and anonymized fixtures. Never edits rebuild application code.
+   - **Isolated Builder**: Reads only the specification artifacts and builds the fresh implementation in a separate directory. In **Visitor Clean-Room** mode, the builder never fetches the target URL or reads original markup, CSS, JS, or assets.
+2. **Directory Isolation**: Keep the **analysis sandbox** (captures, HARs, dumps) separate from the **reconstruction directory** containing zero analysis files.
+3. **Human Review Required**: A human engineer must inspect generated code for copyright compliance, originality, and absence of target artifacts.
+4. **Black-Box Test Oracle**: Treat the target as a black-box oracle. Send identical test inputs to observe outputs and assert parity against the rebuild.
+5. **Provenance Logging**: Cite exact REA `evidence_id` (`ev_<64hex>`) or `observed (browser-script)` records for every documented behavior.
 
 ---
 
-## 4. Sensitive Data Handling and Sanitization
+## 4. Saved-Profile & Sensitive Data Sanitization
 
-Web captures (HAR, SAZ, and CDP recordings) intercept sensitive credentials and personal data:
+### Saved-Profile Authentication Caveat
+- **Isolated Profile Only**: Always run browser observation (`capture_browser_scenario`, DevTools, or CDP) in an isolated, empty profile (`--user-data-dir="%TEMP%\rea-chrome-profile"`). Never attach to or reuse a user's personal logged-in browser profile.
+- **Sign-In Boundaries**: When a target presents a login wall (`signInPage: true` in `extract-web-blueprint.js`), stop at the unauthenticated boundary unless explicit written authorization and test-account credentials are provided; log auth-gated workflows under `CLONE_SPEC.md` Section 8 (`Seen Non-Portable Workflows`).
+
+### Sanitization Rules
 - **Authentication Headers**: Scrub `Authorization: Bearer <token>`, `Basic <credentials>`, and custom session headers before saving or sharing captures.
-- **Session Cookies**: Redact `Cookie` and `Set-Cookie` headers containing session identifiers (`connect.sid`, `JSESSIONID`, JWTs).
-- **Personal Data**: Mask email addresses, phone numbers, passwords, and PII observed in HTTP payloads.
-- **Safe Storage**: Never commit raw, unscrubbed HAR files to version control or paste sensitive tokens into chat messages. Scrub captures prior to exporting evidence bundles (`export_evidence_bundle`).
+- **Session Cookies & Storage**: Never read `document.cookie`, `localStorage`, or `sessionStorage` values into specs; redact `Cookie` and `Set-Cookie` headers (`connect.sid`, `JSESSIONID`, JWTs).
+- **URLs & Personal Data**: Strip `?query` strings and `#hash` fragments from documented blueprint URLs; mask emails, phone numbers, and PII in HTTP payloads before calling `export_evidence_bundle`.
