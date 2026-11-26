@@ -54,16 +54,16 @@
 
 ## Phase 5: Execution (Gate 2, Commit & Global Skill Sync)
 ### Production Readiness Gate (Gate 2 — Right-Sized for T1 Headless Skill Package)
-- [ ] **Local Build, Syntax & Tests**: `python -m py_compile tools/validate_skill.py`, `node --check reverse-engineer-web/scripts/extract-web-blueprint.js`, `python tools/validate_skill.py --json`, `python -m unittest discover -s tests -p "test_*.py" -v`, and legacy `scratch/check_all_citations.py` + `scratch/check_param_truth.py` pass with `0` failures.
-- [ ] **Secret Hygiene & Ignore Rules**: `.gitignore` excludes `.env*`, `*.har`, `*.saz`, `cookies.json`, `.tmp/`, `.worktrees/`, `*.bak`; `.env.example` committed; `0` secrets or sensitive artifacts in working tree or staged diff.
-- [ ] **Zero-Dependency & License Integrity**: `extract-web-blueprint.js` and `tools/validate_skill.py` carry zero runtime external dependencies; `NOTICE.md` parity verified; `docs/brand/` excluded.
-- [ ] **Final Code Review Completed**: Phase 3 (`2bfd5728`) and Phase 4 (`452516de`) read-only reviews passed with `0` Critical and `0` Important open issues.
-- [ ] **Deploy Rule & Rollback Verified**: Local Conventional Commit created on clean staged set (no `git push` without approval); backup `.bak` created and `architecture/maintenance.md` finalized with rollback and Deferred-layer revisit triggers.
-- [ ] **Deferred Layers (N/A per `findings.md`)**: `APIs & Backend`, `Cloud & Compute` (DB migrations/RLS/health probes/cost caps), `Rate Limiting`, `Caching & CDN`, `Load Balancing & Scaling`, and live browser staging smoke test remain Deferred with documented revisit triggers in `architecture/maintenance.md`.
+- [x] **Local Build, Syntax & Tests**: `python -m py_compile tools/validate_skill.py`, `node --check reverse-engineer-web/scripts/extract-web-blueprint.js`, `python tools/validate_skill.py --json`, `python -m unittest discover -s tests -p "test_*.py" -v`, and legacy `scratch/check_all_citations.py` + `scratch/check_param_truth.py` pass with `0` failures.
+- [x] **Secret Hygiene & Ignore Rules**: `.gitignore` excludes `.env*`, `*.har`, `*.saz`, `cookies.json`, `.tmp/`, `.worktrees/`, `*.bak`; `.env.example` committed; `0` secrets or sensitive artifacts in working tree or staged diff.
+- [x] **Zero-Dependency & License Integrity**: `extract-web-blueprint.js` and `tools/validate_skill.py` carry zero runtime external dependencies; `NOTICE.md` parity verified; `docs/brand/` excluded.
+- [x] **Final Code Review Completed**: Phase 3 (`2bfd5728`) and Phase 4 (`452516de`) read-only reviews passed with `0` Critical and `0` Important open issues.
+- [x] **Deploy Rule & Rollback Verified**: Local Conventional Commit (`59c1ca9`) created on clean staged set (no `git push` without approval); backup `.bak` created and `architecture/maintenance.md` finalized with rollback and Deferred-layer revisit triggers.
+- [x] **Deferred Layers (N/A per `findings.md`)**: `APIs & Backend`, `Cloud & Compute` (DB migrations/RLS/health probes/cost caps), `Rate Limiting`, `Caching & CDN`, `Load Balancing & Scaling`, and live browser staging smoke test remain Deferred with documented revisit triggers in `architecture/maintenance.md`.
 
 ### Execution Steps
-- [ ] Finalize `architecture/maintenance.md` with Gate 2 validation, 15-file SHA-256 parity check, rollback procedure, and Deferred-layer revisit triggers.
-- [ ] Run Gate 2 validation suite and secret hygiene audit; confirm `0` failures.
-- [ ] Commit v2 deliverables locally using Conventional Commits (without `git push`).
-- [ ] Back up `~/.gemini/config/skills/reverse-engineer-web` to `.bak`, sync `reverse-engineer-web/`, and verify 15-file SHA-256 parity.
-- [ ] Log Gate 2 proof in `progress.md`, mark Phase 5 complete, re-verify clean repo state, and present final handoff.
+- [x] Finalize `architecture/maintenance.md` with Gate 2 validation, 15-file SHA-256 parity check, rollback procedure, and Deferred-layer revisit triggers.
+- [x] Run Gate 2 validation suite and secret hygiene audit; confirm `0` failures.
+- [x] Commit v2 deliverables locally using Conventional Commits (`59c1ca9`, without `git push`).
+- [x] Back up `~/.gemini/config/skills/reverse-engineer-web` to `.bak`, sync `reverse-engineer-web/`, and verify 15-file SHA-256 parity.
+- [x] Log Gate 2 proof in `progress.md`, mark Phase 5 complete, re-verify clean repo state, and present final handoff.

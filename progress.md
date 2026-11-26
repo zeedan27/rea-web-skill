@@ -87,3 +87,23 @@
 - `scratch/check_all_citations.py` -> `Total citations found: 250 | Valid citations: 250 | Invalid citations: 0`
 - `scratch/check_param_truth.py` -> `Test 1 Failures: 0 | Test 2 Failures: 0`
 - Untouched boundaries verified: `rea-readonly` (`git diff --stat` empty), `rea-run` (no Phase 4 edits), and global `~/.gemini/config/skills/reverse-engineer-web/SKILL.md` SHA-256 unchanged (`9FAC12746C029CC8BA28E9E909C507A2333E1B99278151D84F447920E3ACFB63`).
+
+---
+
+## 2026-11-27 — Phase 5 (Execution: Gate 2, Commit & Global Skill Sync)
+### Skills & References Activated
+- `scope` (`Phase 5: Execution`, `references/skills-and-safety.md` Deploy Rule, `references/caching-and-scaling.md`), `verification-before-completion`.
+
+### Actions & Gate 2 Evidence
+- **Maintenance Runbook Finalized**: Updated `architecture/maintenance.md` with Gate 2 validation commands, 15-file SHA-256 parity check, `.bak` rollback procedure, and Deferred-layer revisit triggers.
+- **Gate 2 Pre-Commit Verification**:
+  - `python -m py_compile tools/validate_skill.py` -> exit `0`
+  - `node --check reverse-engineer-web/scripts/extract-web-blueprint.js` -> exit `0`
+  - `python tools/validate_skill.py --json` -> exit `0` (`passed: true`; `SKILL.md: 2867.0`, `authorization-and-clean-room.md: 1445.0`, `reconstruction-and-verification.md: 2547.0`, `web-reverse-engineering.md: 5187.5`; `markdownLinks`: `49` checked, `0` broken; `reaCitations`: `250` checked, `0` invalid; `reaSchemaTruth`: `0` Test 1 / `0` Test 2 failures; `hygieneAndSecrets`: `0` findings)
+  - `python -m unittest discover -s tests -p "test_*.py" -v` -> `Ran 15 tests in 1.140s — OK`
+  - `scratch/check_all_citations.py` -> `Total citations found: 250 | Valid citations: 250 | Invalid citations: 0`
+  - `scratch/check_param_truth.py` -> `Test 1 Failures: 0 | Test 2 Failures: 0`
+- **Local Commit (Deploy Rule)**: Created `59c1ca996290382de24ae52957cfdea16a0d83e7` (`feat: upgrade reverse-engineer-web to v2 with blueprint script and validator`, `24 files changed`, zero secrets, no `git push`).
+- **Global Skill Sync & Parity Verification**:
+  - Backed up prior v1 skill directory to `C:\Users\Zeedan\.gemini\config\skills\reverse-engineer-web.bak` (`backup_exists=True`).
+  - Synced `reverse-engineer-web/` to `C:\Users\Zeedan\.gemini\config\skills\reverse-engineer-web` (`15` source files, `15` destination files, `15/15` SHA-256 match; `SKILL.md` v2 SHA-256 `532B2E6D6D05CBA92E3C3419B4099744E7A5FD16100F59FA5C6D84EC8F409E47`).
